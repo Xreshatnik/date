@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пойдёшь со мной на свидание?</title>
+<meta name="claude:search" content="Приглашение на свидание 28 декабря. Кнопка «Нет» убегает, после «Да» можно выбрать время и занятие и отправить ответ. Тёмно-бордовый фон, падающие лепестки, золотые акценты.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0205;--wine:#3a0716;--rose:#e23a5c;--gold:#f3cd7a;--text:#f8e9ec}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text);overflow-x:hidden;
+font:600 20px/1.35 "Cormorant Garamond",Georgia,serif;background:radial-gradient(circle at 50% 35%,var(--wine),var(--bg) 70%) fixed}
+section{width:100%;max-width:420px;animation:in .7s ease both;position:relative;z-index:1}
+section[hidden]{display:none}
+section{padding:36px 22px;border:1px solid #f3cd7a66;border-radius:200px 200px 24px 24px;padding-top:56px;
+background:linear-gradient(#4a0a1ccc,#160308e6);box-shadow:0 0 0 7px #0b020580,0 0 0 8px #f3cd7a40,0 24px 60px #000c,0 0 90px #e23a5c33;backdrop-filter:blur(6px)}
+h1{background:linear-gradient(100deg,#f8e9ec 30%,#f3cd7a 50%,#f8e9ec 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.date::before,.date::after{content:" ✦ ";font-size:.6em}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+h1{font-size:42px;line-height:1.1;margin:12px 0}
+.date{font-style:italic;font-weight:500;font-size:26px;color:var(--gold)}
+.heart{font-size:72px;color:var(--rose);animation:beat 1.4s ease-in-out infinite;text-shadow:0 0 30px var(--rose)}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:scale(1)}}
+button{font:inherit;color:var(--text);background:none;border:1px solid #f3cd7a88;border-radius:40px;padding:12px 26px;cursor:pointer}
+button.main,button[aria-pressed=true]{background:linear-gradient(135deg,#ff5d7d,#a80f35);border-color:#ffb3c1;box-shadow:0 6px 24px #e23a5c77}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 24px}
+#no.run{position:fixed;z-index:5;background:var(--bg);transition:left .18s,top .18s}
+input{font:inherit;color:var(--text);background:none;border:1px solid #f3cd7a88;border-radius:40px;padding:10px 18px}
+.petal{position:fixed;top:-20px;width:12px;height:16px;background:var(--rose);border-radius:80% 0 70% 30%;opacity:.45;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){.petal{display:none}.heart{animation:none}}
+body{background:radial-gradient(circle at 15% 12%,#5b1a6e99,transparent 45%),radial-gradient(circle at 88% 30%,#c2185b66,transparent 42%),radial-gradient(circle at 50% 100%,#ff7a5955,transparent 50%),#10040f fixed}
+section{background:linear-gradient(165deg,#4b123fdd,#2a0718ee 55%,#14040cee);border-color:#ffc9a999}
+.heart{background:linear-gradient(135deg,#ffd27a,#ff5d8f 50%,#c86bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px #ff5d8faa)}
+h1{background-image:linear-gradient(100deg,#ffe4ec 25%,#ffd27a 42%,#ff8fb1 54%,#d9a5ff 66%,#ffe4ec 80%)}
+section::before,section::after{content:"❀ ✿ ❀";display:block;color:#ff9dbb;letter-spacing:8px;font-size:18px;text-shadow:0 0 12px #ff5d8f}
+section::before{margin-bottom:6px}section::after{margin-top:18px;color:#ffd27a}
+.petal.f{width:auto;height:auto;background:none;border-radius:0;font-style:normal;opacity:.7}
+input[type=text]{width:100%;text-align:center}
+.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #ffd27a;pointer-events:none;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.9;transform:scale(1.2)}}
+.bit{position:fixed;z-index:9;pointer-events:none;font-style:normal;transform:translate(-50%,-50%)}
+.garland{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;border-top:1px solid #f3cd7a66;pointer-events:none;z-index:2}
+.garland i{width:9px;height:13px;border-radius:50%;margin-top:4px;background:currentColor;box-shadow:0 0 14px 4px currentColor;animation:blink 1.6s ease-in-out infinite}
+.garland i:nth-child(even){margin-top:14px}
+@keyframes blink{50%{opacity:.3}}
+.up{position:fixed;bottom:-50px;font-style:normal;pointer-events:none;animation:up linear infinite;text-shadow:0 0 14px currentColor;opacity:.6}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+.star{position:fixed;width:120px;height:2px;background:linear-gradient(90deg,transparent,#fff);pointer-events:none;opacity:0;animation:shoot 6s linear infinite}
+@keyframes shoot{0%{opacity:0;transform:rotate(25deg) translateX(0)}4%{opacity:1}18%,100%{opacity:0;transform:rotate(25deg) translateX(75vw)}}
+.heart{position:relative;display:inline-block;padding:0 28px}
+#ask .heart::before,#end .heart::before{content:"";position:absolute;inset:-4px 4px;border:2px dashed #ffd27a;border-radius:50%;-webkit-text-fill-color:initial;animation:spin 14s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.up,.star{display:none}.garland i,.heart::before{animation:none}}
+.orb{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle,currentColor,transparent 68%);opacity:.22;animation:drift ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(50px,-70px) scale(1.4)}}
+.fly{position:fixed;font-style:normal;font-size:28px;pointer-events:none;z-index:3;animation:fly 18s linear infinite}
+.fly b{display:block;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.35)}}
+@keyframes fly{0%{transform:translate(-60px,0)}25%{transform:translate(28vw,-60px)}50%{transform:translate(55vw,20px)}75%{transform:translate(82vw,-50px)}100%{transform:translate(110vw,0)}}
+.corner{position:absolute;font-size:38px;font-style:normal;filter:drop-shadow(0 0 10px #ff5d8f);animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-14deg}to{rotate:14deg}}
+#left{font-size:28px;color:var(--gold);text-shadow:0 0 16px #ffae00;font-variant-numeric:tabular-nums}
+button{transition:transform .2s,box-shadow .2s}button:active{transform:scale(.93)}
+button[aria-pressed=true]{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 30px #ff5d8f}}
+@media (prefers-reduced-motion:reduce){.orb,.fly,.fly b,.corner{animation:none}.fly{display:none}}
+.ring{position:fixed;left:50%;top:50%;width:min(150vw,900px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;border-radius:50%;opacity:.13;
+background:repeating-conic-gradient(#ffd27a 0 4deg,transparent 4deg 18deg);mask:radial-gradient(transparent 20%,#000 40%,transparent 70%);animation:spin 60s linear infinite}
+.bal{position:fixed;bottom:-90px;font-size:44px;font-style:normal;pointer-events:none;animation:up linear infinite}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}.bal{display:none}}
+</style>
+</head>
+<body>
+<section id="ask">
+  <div class="heart">♥</div>
+  <h1>Пойдёшь со мной на свидание?</h1>
+  <p class="date">28 декабря, понедельник</p>
+  <div class="row">
+    <button class="main" id="yes">Да</button>
+    <button id="no" tabindex="-1">Нет</button>
+  </div>
+</section>
+<section id="time" hidden>
+  <h1>Я так и знал!</h1>
+  <p>Во сколько тебе удобно?</p>
+  <div class="row" data-k="time">
+    <button>14:00</button><button>16:00</button><button aria-pressed="true">18:00</button><button>20:00</button>
+    <input type="time" id="own" aria-label="Своё время">
+  </div>
+  <div class="row"><button class="main" data-go="plan">Дальше</button></div>
+</section>
+<section id="plan" hidden>
+  <h1>Что будем делать?</h1>
+  <div class="row" data-k="plan">
+    <button aria-pressed="true">Кафе</button><button>Прогулка</button><button>Кино</button><button>Сюрприз</button>
+    <input type="text" id="idea" maxlength="120" placeholder="Свой вариант…" aria-label="Своё предложение">
+  </div>
+  <div class="row"><button data-go="time">Назад</button><button class="main" data-go="meet">Дальше</button></div>
+</section>
+<section id="meet" hidden>
+  <h1>Где встретимся?</h1>
+  <div class="row">
+    <input type="text" id="place" maxlength="120" placeholder="Напиши место…" aria-label="Где встретимся">
+  </div>
+  <div class="row"><button data-go="plan">Назад</button><button class="main" id="done">Договорились</button></div>
+</section>
+<section id="end" hidden>
+  <div class="heart">♥</div>
+  <h1>Свидание назначено</h1>
+  <p class="date" id="sum"></p>
+  <p id="left"></p>
+  <button class="main" id="send" hidden>Отправить ещё раз</button>
+  <p id="msg" role="status"></p>
+</section>
+<script>
+// впиши сюда свою почту, чтобы ответ приходил сам
+const MAIL='timkasabtov@gmail.com';
+const $=id=>document.getElementById(id),no=$('no'),ans={time:'18:00',plan:'Кафе',place:''};
+const show=id=>document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+function run(e){
+  e.preventDefault();
+  if(!no.classList.contains('run')){document.body.appendChild(no);no.classList.add('run')}
+  const w=innerWidth-no.offsetWidth-24,h=innerHeight-no.offsetHeight-24,b=$('yes').getBoundingClientRect();
+  let x,y,i=0;
+  do{x=12+Math.random()*w;y=12+Math.random()*h}
+  while(++i<40&&Math.abs(x-b.left)<130&&Math.abs(y-b.top)<90);
+  no.style.left=x+'px';no.style.top=y+'px';
+}
+['pointerenter','pointerdown','touchstart','click'].forEach(k=>no.addEventListener(k,run,{passive:false}));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);scrollTo(0,0);boom(18)});
+$('yes').onclick=()=>{no.hidden=true;show('time');boom(90)};
+document.querySelectorAll('[data-k]').forEach(row=>{
+  const set=(v,btn)=>{ans[row.dataset.k]=v;row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))};
+  row.querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.textContent,b);const f=row.querySelector('input');if(f)f.value=''});
+  const own=row.querySelector('input');
+  if(own)own.oninput=()=>{const d=row.querySelector('[aria-pressed=true]')||row.querySelector('button');own.value.trim()?set(own.value.trim(),null):set(d.textContent,d)};
+});
+$('done').onclick=()=>{ans.place=$('place').value.trim()||'решим вместе';$('sum').textContent=`28 декабря в ${ans.time}. План: ${ans.plan}. Место: ${ans.place}`;show('end');notify();boom(70);setTimeout(()=>boom(70),600);setTimeout(()=>boom(90),1300)};
+async function notify(){
+  $('send').hidden=true;
+  $('msg').textContent='Отправляю ответ…';
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({_subject:'Она сказала «Да»!',ответ:$('sum').textContent})});
+    const j=await res.json();
+    if(String(j.success)!=='true')throw 0;
+    $('msg').textContent='Ответ уже отправлен ♥';
+  }catch(e){$('msg').textContent='Ответ пока не отправился';$('send').hidden=false}
+}
+$('send').onclick=()=>notify();
+for(let i=0;i<14;i++){
+  const p=document.createElement('i');p.className='petal';
+  const hue=['#ff5d8f','#ffb38a','#d38bff','#ff2e63'][i%4];p.style.color=hue;
+  if(i%2){p.classList.add('f');p.textContent='❀✿'[i%4>>1]}
+  p.style.cssText+=`;left:${Math.random()*100}%;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s;font-size:${16+Math.random()*16}px`+(i%2?'':`;background:${hue}`);
+  document.body.appendChild(p);
+}
+for(let i=0;i<45;i++){
+  const p=document.createElement('i');p.className='spark';
+  p.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:-${Math.random()*3}s`;
+  document.body.appendChild(p);
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bit(x,y,dx,dy,size,ms){
+  const p=document.createElement('i');p.className='bit';
+  p.textContent='♥✦❀✿♥'[Math.random()*5|0];
+  p.style.cssText=`left:${x}px;top:${y}px;font-size:${size}px;color:hsl(${[345,20,45,285][Math.random()*4|0]},100%,70%)`;
+  document.body.appendChild(p);
+  p.animate([{opacity:1,transform:'translate(-50%,-50%)'},{opacity:0,transform:`translate(${dx}px,${dy}px) rotate(${dx}deg)`}],{duration:ms,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>p.remove();
+}
+// салют из сердечек и цветов
+function boom(n){
+  if(calm)return;
+  const x=innerWidth*(.25+Math.random()*.5),y=innerHeight*(.25+Math.random()*.3);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*6.28,d=60+Math.random()*240;
+    bit(x,y,Math.cos(a)*d,Math.sin(a)*d+90,12+Math.random()*22,1100+Math.random()*900);
+  }
+}
+// след из искр за пальцем
+let prev=0;
+addEventListener('pointermove',e=>{
+  if(calm||e.timeStamp-prev<60)return;
+  prev=e.timeStamp;bit(e.clientX,e.clientY,Math.random()*40-20,40,16,800);
+});
+const add=(tag,cls,css,text='')=>{const e=document.createElement(tag);e.className=cls;e.style.cssText=css;e.textContent=text;document.body.appendChild(e);return e};
+const COL=['#ff5d8f','#ffd27a','#d38bff','#7fe3ff'];
+const g=add('div','garland','');
+for(let i=0;i<16;i++){const l=document.createElement('i');l.style.cssText=`color:${COL[i%4]};animation-delay:-${i*.2}s`;g.appendChild(l)}
+for(let i=0;i<10;i++)add('i','up',`left:${Math.random()*95}%;color:${COL[i%3]};font-size:${18+Math.random()*26}px;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`,'♥❤✿'[i%3]);
+for(let i=0;i<3;i++)add('i','star',`top:${8+i*22}%;left:${i*25}%;animation-delay:${i*2.1}s`);
+for(let i=0;i<8;i++)add('i','orb',`left:${Math.random()*90}%;top:${Math.random()*90}%;width:${90+Math.random()*140}px;aspect-ratio:1;color:${COL[i%4]};animation-duration:${5+Math.random()*6}s`);
+for(let i=0;i<3;i++){const f=add('i','fly',`top:${18+i*30}%;left:0;animation-delay:-${i*6}s`),b=document.createElement('b');b.textContent='🦋';f.appendChild(b)}
+document.querySelectorAll('section').forEach(sec=>['left:-12px;bottom:-14px','right:-12px;bottom:-14px'].forEach((pos,i)=>{
+  const e=document.createElement('i');e.className='corner';e.textContent='🌹';e.style.cssText=pos+`;animation-delay:-${i*1.5}s`;sec.appendChild(e);
+}));
+// редкий салют на финальном экране и обратный отсчёт
+setInterval(()=>{if(!$('end').hidden)boom(35)},3500);
+setInterval(()=>{
+  const d=new Date(`2026-12-28T${ans.time}:00`)-Date.now(),f=v=>String(v).padStart(2,'0');
+  $('left').textContent=d>0?`До встречи ${Math.floor(d/36e5)}:${f(Math.floor(d/6e4)%60)}:${f(Math.floor(d/1e3)%60)}`:'Время встречи настало ♥';
+},500);
+add('div','ring','');
+for(let i=0;i<5;i++)add('i','bal',`left:${5+i*21}%;animation-duration:${13+Math.random()*8}s;animation-delay:-${Math.random()*16}s`,['🎈','💝','💐'][i%3]);
+// всплеск сердечек от каждого касания
+addEventListener('pointerdown',e=>{if(!calm)for(let i=0;i<8;i++)bit(e.clientX,e.clientY,Math.cos(i*.79)*70,Math.sin(i*.79)*70,18,700)});
+</script>
+</body>
+</html>
